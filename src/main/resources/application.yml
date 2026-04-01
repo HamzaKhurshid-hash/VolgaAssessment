@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+transcription:
+  storage:
+    base-dir: data
+  processing:
+    async: true
+    max-attempts: 3
+    initial-backoff-ms: 500
+    executor:
+      threads: 4
+  audio:
+    ffmpeg-path: ""
+    normalize:
+      enabled: true
+      sample-rate-hz: 16000
+      channels: 1
+    chunking:
+      enabled: false
+      chunk-seconds: 60
+  engine:
+    type: mock
